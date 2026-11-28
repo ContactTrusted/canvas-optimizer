@@ -1,5 +1,7 @@
 # Canvas Optimizer
 
+[<kbd>↓ Download for Chrome · v1.10.4</kbd>](https://github.com/ContactTrusted/canvas-optimizer/releases/download/v1.10.4/Canvas-Optimizer-1.10.4.zip)
+
 Version **1.10.4**.
 
 A Chrome extension that changes how hosted Canvas LMS looks. Built with plain
