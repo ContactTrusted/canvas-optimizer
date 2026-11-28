@@ -1,0 +1,539 @@
+/* Native CSS nesting, supported by Chrome 120+. No assets or imported styles.
+   Everything is conditional: turning off restores Canvas's own CSS.
+   Keep Canvas layout, course accent colors, media, and interaction states. */
+@media screen {
+html:root[data-canvas-optimizer-page]:not([data-canvas-optimizer-enabled="off"]) {
+  --ncd-discussion-editor-style: on;
+  color-scheme: var(--ncd-color-scheme, dark);
+  background-color: var(--ncd-bg) !important;
+  /* Use Canvas's existing brand tokens wherever the site consumes them. */
+  --ic-brand-font-color-dark: var(--ncd-text) !important;
+  --ic-brand-font-color-dark-lightened-15: var(--ncd-muted) !important;
+  --ic-brand-font-color-dark-lightened-28: var(--ncd-muted) !important;
+  --ic-link-color: var(--ncd-link) !important;
+  --ic-link-color-darkened-10: var(--ncd-link-hover) !important;
+  --ic-brand-global-nav-bgd: var(--ncd-nav) !important;
+  --ic-brand-global-nav-logo-bgd: var(--ncd-nav) !important;
+  --ic-brand-global-nav-menu-item__text-color: var(--ncd-text) !important;
+  --ic-brand-global-nav-menu-item__text-color--active: var(--ncd-active-text) !important;
+  --ic-brand-global-nav-ic-icon-svg-fill: var(--ncd-text) !important;
+  --ic-brand-global-nav-ic-icon-svg-fill--active: var(--ncd-active-text) !important;
+  --ic-brand-Login-body-bgd-color: var(--ncd-bg) !important;
+  --ic-brand-Login-body-bgd-shadow-color: var(--ncd-bg) !important;
+  /* The decorative school watermark becomes distracting on dark surfaces. */
+  --ic-brand-watermark: none !important;
+  --ic-brand-watermark-opacity: 0 !important;
+
+  & .ic-Layout-watermark { background-image: none !important; }
+
+  & body {
+    background-color: var(--ncd-bg) !important;
+    color: var(--ncd-text) !important;
+  }
+
+  & :is(#wrapper, #main, #content, #right-side, #left-side, .ic-Layout-contentMain,
+    .ic-Dashboard-header__layout, .ic-app-crumbs, #breadcrumbs,
+    .header-bar, .header-bar-outer-container, .module-sequence-footer-content,
+    .ic-Login__content, .planner-day, .agenda-wrapper, .discussion_entry,
+    .pinned-discussions-v2__wrapper, .unpinned-discussions-v2__wrapper,
+    .closed-for-comments-discussions-v2__wrapper) {
+    background-color: var(--ncd-bg) !important;
+    color: var(--ncd-text) !important;
+  }
+
+  & :is(.ic-DashboardCard, .ic-DashboardCard__header_content,
+    .ic-DashboardCard__action-container, .ic-DashboardCard__box__header,
+    .item-group-container, .ig-row, .ig-header, .context_module .header,
+    .content-box, .content_box, .ic-discussion-row, .discussion-reply-box,
+    .conversations .panel, .message-list .messages > li,
+    .ui-dialog, .ui-dialog-titlebar, .ui-dialog-content, .ui-tabs-panel,
+    .tray-with-space-for-global-nav, .navigation-tray-container,
+    .ic-notification, .ic-notification__content, .alert, .alert-info,
+    .alert-success, .alert-error, .alert-warning, .ic-flash-error,
+    .fc-body, .fc-widget-content, .agenda-day, .agenda-event__container,
+    .event-details, #minical, #context-list-holder, .question, .quiz-submission,
+    .rubric_title, .rubric_container, .react-rubric) {
+    background-color: var(--ncd-panel) !important;
+    color: var(--ncd-text) !important;
+    border-color: var(--ncd-line) !important;
+  }
+
+  & :is(h1, h2, h3, h4, h5, h6, .ic-Label, .ic-Login__actions,
+    .ig-title, .locked_title, .points_possible_display, .score_value,
+    .ic-DashboardCard__header-subtitle, .ic-DashboardCard__header-term,
+    .status-description, .question_name, .question_points_holder, .user_content) {
+    color: var(--ncd-text) !important;
+  }
+
+  & .ic-DashboardCard {
+    border: 0 !important;
+    & .ic-DashboardCard__header-title { font-weight: 600; }
+  }
+
+  /* Canvas uses span buttons for both expanded and collapsed module titles. */
+  & .context_module :is(.ig-header-title, .ig-header-title .name, .ig-header-title i) {
+    color: var(--ncd-text) !important;
+    background-color: transparent !important;
+    text-shadow: none !important;
+  }
+
+  /* Assignment group toggles are real buttons, with their own text colors. */
+  & .assignment_group .ig-header :is(.accessible-toggler, .accessible-toggler i, .name) {
+    color: var(--ncd-text) !important;
+    background-color: transparent !important;
+    text-shadow: none !important;
+  }
+
+  /* Both radio labels remain readable; Canvas keeps the selected green fill. */
+  & [data-view="showBy"] :is(label[for="show_by_date"], label[for="show_by_type"]) {
+    color: var(--ncd-sort-text) !important;
+    & span { color: inherit !important; }
+  }
+
+  & :is(.ig-details, .ig-details__item, .message-list .date,
+    .ToDoSidebarItem__Info > ul > li, .secondary, .muted) {
+    color: var(--ncd-muted) !important;
+  }
+
+  /* Rich-content HTML can set black directly on paragraphs and nested spans.
+     Normalize text containers together so inline white backgrounds cannot leave
+     light text on white. Keep media, controls, and editable content untouched. */
+  & .user_content :is(p, div, span, li, ul, ol, strong, b, em, i, u, s,
+    small, font, blockquote, dt, dd, figcaption, table, thead, tbody, tr, td, th):where(
+    :not(a *, button *, .Button *, .btn *, svg *, [contenteditable], [contenteditable] *)) {
+    color: var(--ncd-text) !important;
+    background-color: transparent !important;
+  }
+
+  & a:not(.Button):not(.btn) { color: var(--ncd-link) !important; }
+  & .user_content a:not(.Button):not(.btn) :is(span, strong, b, em, i, u, s, small, font, code) {
+    color: var(--ncd-link) !important;
+    background-color: transparent !important;
+  }
+  & :is(.user_content, .mce-content-body) a:not(.Button):not(.btn) {
+    text-decoration: underline !important;
+    text-underline-offset: 0.15em;
+  }
+  & a:hover { text-decoration: underline; }
+  & :is(#section-tabs .active, .ic-app-header__menu-list-item--active
+    .ic-app-header__menu-list-link) {
+    background-color: var(--ncd-panel) !important;
+    color: var(--ncd-text) !important;
+  }
+
+  /* Preserve disabled/danger states; primary actions have a distinct fill. */
+  & :is(.Button, .btn):where(:not(:disabled):not([aria-disabled="true"]):not(.Button--danger):not(.btn-danger)) {
+    background-color: var(--ncd-panel) !important;
+    color: var(--ncd-text) !important;
+    border-color: var(--ncd-line) !important;
+    &:hover:where(:not(.Button--primary, .btn-primary, .Button--success, .btn-success,
+      .Button--warning, .btn-warning, .active, .selected, .ui-state-active, [aria-current="page"], [aria-pressed="true"],
+      [aria-selected="true"], [aria-expanded="true"])) {
+      background-color: var(--ncd-hover) !important;
+    }
+  }
+  & :is(.Button--primary, .btn-primary):not(:disabled):not([aria-disabled="true"]) {
+    background-color: var(--ncd-accent) !important;
+    color: var(--ncd-on-accent) !important;
+  }
+  & :is(input:not([type]), input[type="text"], input[type="email"],
+    input[type="password"], input[type="search"], input[type="url"],
+    input[type="number"], input[type="date"], input[type="datetime-local"],
+    input[type="time"], textarea, select) {
+    background-color: var(--ncd-bg) !important;
+    color: var(--ncd-text) !important;
+    border-color: var(--ncd-line) !important;
+  }
+  & :is(input, textarea)::placeholder { color: var(--ncd-muted) !important; opacity: 1; }
+  & :is(input[type="checkbox"], input[type="radio"]) { accent-color: var(--ncd-accent); }
+
+  & :is(.ic-Table, .table, .summary, .react-rubric) {
+    background-color: var(--ncd-bg) !important;
+    color: var(--ncd-text) !important;
+  }
+  & :is(.ic-Table, .table, .summary, .react-rubric) :is(th, td) {
+    color: var(--ncd-text) !important;
+    border-color: var(--ncd-line) !important;
+  }
+  & :is(.ic-Table, .table, .summary, .react-rubric) th {
+    background-color: var(--ncd-panel) !important;
+  }
+  /* Quiz attempt details set a white background directly on their data cells. */
+  & table.summary :is(th, td) {
+    background-color: var(--ncd-panel) !important;
+    color: var(--ncd-text) !important;
+  }
+  /* Syllabus past-date rows paint a pale fill on both outer and nested cells. */
+  & #syllabus tr.date.date_passed :is(td, th) {
+    background-color: var(--ncd-panel) !important;
+    color: var(--ncd-text) !important;
+  }
+  & #syllabus :is(tr.date.related, tr.detail_list.related_event) :is(td, th) {
+    background-color: var(--ncd-hover) !important;
+    color: var(--ncd-text) !important;
+  }
+  & #syllabus tr.date.selected :is(td, th) {
+    background-color: var(--ncd-selected) !important;
+    color: var(--ncd-text) !important;
+  }
+  /* Course Pages and Home retain their authored heading and table-title fills. */
+  & :is(#course_syllabus.user_content, #wiki_page_show .show-content.user_content) {
+    & [data-canvas-optimizer-syllabus-ink="dark"] { --ncd-syllabus-ink: #000; }
+    & [data-canvas-optimizer-syllabus-ink="light"] { --ncd-syllabus-ink: #fff; }
+    & [data-canvas-optimizer-syllabus-ink] {
+      color: var(--ncd-syllabus-ink) !important;
+      & :is(a, span, strong, b, em, i, u, s, small, font):where(:not(
+        svg *, button *, .Button, .Button *, .btn, .btn *, [contenteditable], [contenteditable] *)) {
+        color: var(--ncd-syllabus-ink) !important;
+      }
+    }
+  }
+  /* Canvas gives the active quiz's outer question container its own white fill. */
+  & #questions.assessing { background-color: var(--ncd-bg) !important; }
+
+  & .question .header {
+    background-color: var(--ncd-bg) !important;
+    color: var(--ncd-text) !important;
+    border-color: var(--ncd-line) !important;
+  }
+  & .question .header :is(.name, .question_name, .question_points_holder) {
+    color: var(--ncd-text) !important;
+  }
+  & :is(.ic-Table--striped, .table-striped) tbody tr:nth-child(odd) > td {
+    background-color: var(--ncd-panel) !important;
+  }
+  & :is(.ic-Table, .table) tbody tr:hover > td {
+    background-color: var(--ncd-hover) !important;
+  }
+  & :is(.fc-today, .mini_calendar .day.today) {
+    background-color: var(--ncd-hover) !important;
+  }
+  /* Keep course-color borders/swatches while replacing white event/list fills. */
+  & :is(.fc-event, .fc-event .fc-content, #undated-events .event) {
+    background-color: var(--ncd-panel) !important;
+    color: var(--ncd-link) !important;
+  }
+  & :is(.fc-event .fc-title, .fc-event .fc-time, #undated-events .undated_event_title) {
+    color: var(--ncd-link) !important;
+  }
+  & :is(#calendars-context-list, #other-calendars-context-list,
+    #undated-events, #undated-events ul, #undated-events li, .context_list_context) {
+    background-color: var(--ncd-panel) !important;
+    color: var(--ncd-text) !important;
+  }
+  & .context_list_context:hover { background-color: var(--ncd-hover) !important; }
+  & :is(pre, code) {
+    background-color: var(--ncd-panel) !important;
+    color: var(--ncd-text) !important;
+  }
+
+  /* Keep grading controls, focus rings, and embedded file previews intact. */
+  & #grades_summary :is(.toggle_comments_link, .toggle_rubric_assessments_link, .toggle_score_details_link) {
+    background-color: var(--ncd-panel) !important;
+    color: var(--ncd-text) !important;
+    border-color: var(--ncd-line) !important;
+    text-shadow: none !important;
+    & :is(.comment_count, i), & i::before { color: inherit !important; }
+    &:hover { background-color: var(--ncd-hover) !important; }
+  }
+
+  /* Opening assignment feedback selects its row with Canvas's pale highlight. */
+  & #grades_summary tr.selected-assignment,
+  & #grades_summary tr.selected-assignment > :is(th, td) {
+    background-color: var(--ncd-selected) !important;
+    color: var(--ncd-text) !important;
+  }
+
+  /* Change only badge fills: preserve Canvas's late/missing colors and borders. */
+  & #grades_summary :is(.submission-late-pill, .submission-missing-pill) {
+    background-color: transparent !important;
+    & span { background-color: transparent !important; }
+  }
+
+  /* Feedback is rendered in a portal, outside the grades table. */
+  & :is([data-id="submissions-comments-tray"], [data-testid="submission-tray"],
+    [role="dialog"]:has([data-testid="submission-tray-details"])) {
+    background-color: var(--ncd-bg) !important;
+    color: var(--ncd-text) !important;
+    & :is(div, header, footer, button) {
+      background-color: var(--ncd-bg) !important;
+    }
+    & :is(div, span, p, time, li, h2, h3, strong, button) {
+      color: var(--ncd-text) !important;
+    }
+    & a, & a span { color: var(--ncd-link) !important; }
+    & button svg { fill: currentColor; }
+  }
+
+  /* Paint rubric cells themselves; changing only the table leaves white cells.
+     Do not target the green selected-rating shader or its arrow. */
+  & :is(.rubric_container, .react-rubric) :is(th, td, .rating, .rating-tier) {
+    background-color: var(--ncd-panel) !important;
+    color: var(--ncd-text) !important;
+    border-color: var(--ncd-line) !important;
+  }
+  & :is(.rubric_container, .react-rubric) :is(.description, .rating-description,
+    .rating_description, .rating-points, .points, .criterion_description) {
+    color: var(--ncd-text) !important;
+  }
+  & :is(.rubric_container, .react-rubric) a { color: var(--ncd-link) !important; }
+
+  /* Course codes and terms have explicit dark colors inside navigation trays. */
+  & :is(.navigation-tray-container, .tray-with-space-for-global-nav) {
+    & :is(div, p, span, small) { color: var(--ncd-muted) !important; }
+    & a, & a :is(div, span, small) { color: var(--ncd-link) !important; }
+  }
+
+  /* Inbox selection is a checked conversation checkbox, not a fixed message ID. */
+  & [data-testid="conversation"] {
+    background-color: var(--ncd-bg) !important;
+    color: var(--ncd-text) !important;
+    & :is(span, p) { color: var(--ncd-text) !important; }
+    & [data-testid="last-message-content"] { color: var(--ncd-muted) !important; }
+    &:has(input[type="checkbox"]:checked) {
+      background-color: var(--ncd-selected) !important;
+      box-shadow: inset 3px 0 var(--ncd-link);
+    }
+  }
+
+  /* InstUI's backdrop uses a generated class ending in its "mask" style label. */
+  & :is([class$="-mask"], [class*="-mask "]):has(#compose-message-modal) {
+    background-color: var(--ncd-backdrop) !important;
+  }
+
+  /* Compose/reply is portaled outside the Inbox's normal content wrapper. */
+  & :is([data-testid="tool-bar"], #compose-message-modal) {
+    background-color: var(--ncd-panel) !important;
+    color: var(--ncd-text) !important;
+    & :is(div, header, footer) { background-color: var(--ncd-panel) !important; }
+    & :is(span, label, p, h2, h3, strong) {
+      color: var(--ncd-text) !important;
+      background-color: transparent !important;
+    }
+    & button:not(:disabled):not([aria-disabled="true"]) {
+      background-color: var(--ncd-panel) !important;
+      color: var(--ncd-text) !important;
+      border-color: var(--ncd-line) !important;
+    }
+    & button svg { fill: currentColor; }
+    & a, & a span { color: var(--ncd-link) !important; }
+  }
+
+  /* Source review: Canvas gives active/hovered tabs a white surface. */
+  & .ui-tabs .ui-tabs-nav li:is(.ui-tabs-active, .ui-state-hover, .ui-state-focus, :hover) {
+    background-color: var(--ncd-panel) !important;
+    border-color: var(--ncd-line) !important;
+    text-shadow: none !important;
+  }
+  & .ui-tabs .ui-tabs-nav li.ui-tabs-active {
+    border-bottom-color: var(--ncd-link) !important;
+    & a { color: var(--ncd-text) !important; font-weight: 600; }
+  }
+
+  /* Shared legacy React dialog sections have their own white fills. */
+  & :is(.ReactModal__Header, .ReactModal__Body, .ReactModal__Footer,
+    .ic-Form-actions, .ic-Input-group__add-on, .ic-Input-group > .ic-Label) {
+    background-color: var(--ncd-panel) !important;
+    color: var(--ncd-text) !important;
+    border-color: var(--ncd-line) !important;
+  }
+  & :is(.ic-Legend, .lock_date) { color: var(--ncd-text) !important; }
+  & .ic-Form-help-text { color: var(--ncd-muted) !important; }
+
+  /* Canvas renders the assignment agreement and pledge in styled text spans. */
+  & :is([data-testid="similarity-pledge"], [id^="turnitin_pledge_container_"])
+    label :is(span, div):not(a *) {
+    color: var(--ncd-text) !important;
+  }
+
+  /* Pages index rows paint over the table's background. */
+  & :is(.pages .sticky-toolbar .sticky, .pages .index-content .table tbody tr) {
+    background-color: var(--ncd-bg) !important;
+  }
+  & .pages .index-content .table tbody tr.clickable:hover {
+    background-color: var(--ncd-hover) !important;
+  }
+
+  /* Dashboard activity and file selection must not turn pale on hover. */
+  & :is(.stream_header:hover, .stream-details tr:hover, .ef-item-row:hover,
+    .ef-folder-header:hover) { background-color: var(--ncd-hover) !important; }
+  & :is(.ef-item-row.ef-item-selected, [aria-selected="true"] > .ef-folder-header) {
+    background-color: var(--ncd-selected) !important;
+  }
+  & .ef-big-icon { color: var(--ncd-muted) !important; }
+
+  /* Shared local fonts apply to every enabled theme. */
+  & :is(body, button, input, textarea, select, h1, h2, h3, h4, h5, h6) {
+    font-family: var(--ncd-ui-font) !important;
+  }
+  /* Instructor rich content can override body fonts directly on text nodes. */
+  & .user_content:where(:not(pre, pre *, code, code *, kbd, kbd *, samp, samp *, svg, svg *, [contenteditable])),
+  & .user_content :is(p, div, span, a, label, li, ul, ol, strong, b, em, i, u, s,
+    small, font, blockquote, dt, dd, figcaption, table, th, td):where(:not(
+      svg *, [class*="icon-"], [class*="icon-"] *, .mce-ico, .mce-ico *,
+      pre, pre *, code, code *, kbd, kbd *, samp, samp *,
+      [contenteditable], [contenteditable] *)) {
+    font-family: var(--ncd-ui-font) !important;
+  }
+  & :is(pre, code, kbd, samp) { font-family: var(--ncd-code-font) !important; }
+
+  /* Axiom status colors retain Canvas's labels and selected-rating shapes. */
+  &:not([data-canvas-optimizer-theme="charcoal"]) {
+    & #grades_summary .submission-late-pill {
+      color: var(--ncd-link) !important;
+      border-color: var(--ncd-accent) !important;
+      & span { color: inherit !important; }
+    }
+    & #grades_summary .submission-missing-pill {
+      color: var(--ncd-danger-text) !important;
+      border-color: var(--ncd-danger) !important;
+      & span { color: inherit !important; }
+    }
+    & .answer_indicator.correct {
+      background-color: var(--ncd-success) !important;
+      color: var(--ncd-on-accent) !important;
+    }
+    & .answer_indicator.incorrect {
+      background-color: var(--ncd-danger) !important;
+      color: var(--ncd-on-accent) !important;
+    }
+    & .question:is(.incorrect, .unanswered).bordered {
+      border-color: var(--ncd-danger) !important;
+    }
+    & .alert-success {
+      color: var(--ncd-success-text) !important;
+      border-color: var(--ncd-success) !important;
+    }
+    & :is(.alert-error, .ic-flash-error) { border-color: var(--ncd-danger) !important; }
+    & :is(.ic-Table, .table) :is(th, td) { border-color: var(--ncd-divider) !important; }
+  }
+
+  /* Light surfaces need readable unchecked sort labels as well as checked ones. */
+  &[data-canvas-optimizer-theme="asuka"] [data-view="showBy"] {
+    & :is(label[for="show_by_date"], label[for="show_by_type"]) {
+      background-color: var(--ncd-panel) !important;
+      color: var(--ncd-text) !important;
+    }
+    &:has(#show_by_date:checked) label[for="show_by_date"],
+    &:has(#show_by_type:checked) label[for="show_by_type"] {
+      background-color: var(--ncd-accent) !important;
+      color: var(--ncd-on-accent) !important;
+    }
+  }
+
+  /* New native widget dashboard. Stable test IDs identify the page; InstUI's
+     component-name suffixes avoid depending on generated CSS hashes. No layout,
+     visibility, artwork, checkbox state, or interaction rules are changed. */
+  & #content:has([data-testid="dashboard-tabs"]) {
+    & > [class*="-view"],
+    & [data-testid="dashboard-tabs"],
+    & [role="tabpanel"] {
+      background-color: var(--ncd-bg) !important;
+      color: var(--ncd-text) !important;
+    }
+
+    /* Inner Views otherwise repaint white over the widget's themed surface.
+       Course-card headers keep their own artwork/color and contrast treatment. */
+    & [class*="-view"]:where(:not(
+      [data-testid^="course-grade-card-"] > :first-child > :first-child *)) {
+      background-color: transparent !important;
+      border-color: var(--ncd-line) !important;
+    }
+    & > [class*="-view"] { background-color: var(--ncd-bg) !important; }
+    & [data-testid^="widget-container-"] {
+      background-color: var(--ncd-panel) !important;
+      color: var(--ncd-text) !important;
+      border-color: var(--ncd-line) !important;
+      & > :is(div, section, article, [class*="-view"]) {
+        background-color: var(--ncd-panel) !important;
+      }
+    }
+    & [data-testid^="course-grade-card-"] {
+      background-color: var(--ncd-bg) !important;
+      border-color: var(--ncd-line) !important;
+    }
+
+    & :is([class*="-text"], [class*="-heading"], [class*="-formFieldLayout__label"],
+      [class*="-checkbox__label"], [class*="-toggleDetails__summary"],
+      [class*="-tab__label"], [role="tab"]):where(:not(
+        [data-testid^="course-grade-card-"] > :first-child > :first-child *)) {
+      color: var(--ncd-text) !important;
+      font-family: var(--ncd-ui-font) !important;
+    }
+    & :is([data-testid$="-code"], [data-testid$="-term"],
+      [data-testid$="-last-updated"]) { color: var(--ncd-muted) !important; }
+    & a, & a [class*="-text"] { color: var(--ncd-link) !important; }
+    & a:hover, & a:hover [class*="-text"] { color: var(--ncd-link-hover) !important; }
+
+    & :is([class*="-textInput__facade"], [class*="-select__control"]) {
+      background-color: var(--ncd-bg) !important;
+      color: var(--ncd-text) !important;
+      border-color: var(--ncd-line) !important;
+    }
+    & input[class*="-textInput__input"] { color: var(--ncd-text) !important; }
+    & button:where(:not(:disabled):not([aria-disabled="true"]):not(
+      [data-testid^="course-grade-card-"] > :first-child > :first-child *)) {
+      background-color: var(--ncd-bg) !important;
+      color: var(--ncd-text) !important;
+      border-color: var(--ncd-line) !important;
+      & [class*="-text"] { color: inherit !important; }
+      & svg { color: inherit !important; }
+      &:hover { background-color: var(--ncd-hover) !important; }
+    }
+    & [role="tab"][aria-selected="true"] {
+      background-color: var(--ncd-selected) !important;
+      color: var(--ncd-link) !important;
+      border-color: var(--ncd-link) !important;
+      & [class*="-text"] { color: inherit !important; }
+    }
+    & :is([aria-current="page"], [data-testid="save-customize-button"]) {
+      background-color: var(--ncd-accent) !important;
+      color: var(--ncd-on-accent) !important;
+      & [class*="-text"] { color: inherit !important; }
+    }
+
+    /* Keep the native labels and values; only map their semantic colors. */
+    & [data-testid^="statistics-card-"] {
+      background-color: var(--ncd-hover) !important;
+      --ncd-dashboard-status: var(--ncd-link);
+    }
+    & [data-testid="statistics-card-Missing"] { --ncd-dashboard-status: var(--ncd-danger-text); }
+    & [data-testid="statistics-card-Submitted"] { --ncd-dashboard-status: var(--ncd-success-text); }
+    & [data-testid^="statistics-card-"] [class*="-text"] {
+      color: var(--ncd-dashboard-status) !important;
+    }
+    & [data-testid^="listed-course-work-item-"] {
+      --ncd-dashboard-status: var(--ncd-link);
+      &:has([data-testid^="missing-status-pill-"]) { --ncd-dashboard-status: var(--ncd-danger-text); }
+      &:has([data-testid^="submitted-status-pill-"]) { --ncd-dashboard-status: var(--ncd-success-text); }
+      &:has([data-testid^="not_submitted-status-pill-"]) { --ncd-dashboard-status: var(--ncd-muted); }
+      & [class*="-view"]:has(> span > svg) {
+        background-color: var(--ncd-hover) !important;
+        & > span { color: var(--ncd-dashboard-status) !important; }
+      }
+    }
+    & [data-testid*="-status-pill-"] {
+      background-color: var(--ncd-hover) !important;
+      & :is([class*="-text"], svg) { color: var(--ncd-dashboard-status) !important; }
+    }
+  }
+
+  /* Select options render in a portal outside #content. Scope them to this
+     dashboard and leave Canvas's selected/highlighted semantics intact. */
+  & body:has(#content [data-testid="dashboard-tabs"]) [role="listbox"] {
+    background-color: var(--ncd-panel) !important;
+    color: var(--ncd-text) !important;
+    & [role="option"] {
+      background-color: var(--ncd-panel) !important;
+      color: var(--ncd-text) !important;
+      & :is([class*="-text"], [class*="-options__label"]) { color: inherit !important; }
+      &:is(:hover, [data-highlighted]) { background-color: var(--ncd-hover) !important; }
+      &[aria-selected="true"] { background-color: var(--ncd-selected) !important; }
+    }
+  }
+
+  & :focus-visible { outline: 3px solid var(--ncd-link) !important; outline-offset: 2px !important; }
+  & ::selection { background-color: var(--ncd-accent); color: var(--ncd-on-accent); }
+}
+
+}

@@ -1,0 +1,88 @@
+/* Reading size is for content. Native Canvas controls and compact layouts
+   otherwise keep their own size and line height. */
+@media screen {
+html:root[data-canvas-optimizer-page]:not([data-canvas-optimizer-enabled="off"]) {
+  --ncd-body-size: 18pt; /* 24 CSS pixels; points are not CSS pixels. */
+  --ncd-preview-size: 20px;
+  --ncd-control-size: 18px;
+  --ncd-meta-size: 16px;
+  --ncd-surface-divider: color-mix(in srgb, var(--ncd-line) 28%, var(--ncd-panel));
+  --ncd-title-weight: 600;
+
+  /* InstUI Text sets its own family instead of inheriting from body.
+     Use component labels, not generated hashes; leave icon/code fonts alone. */
+  & :is([class$="-text"], [class*="-text "]):where(:not(
+    svg, svg *, pre, pre *, code, code *, kbd, kbd *, samp, samp *,
+    [contenteditable], [contenteditable] *, [class*="icon-"], [class*="icon-"] *)) {
+    font-family: var(--ncd-ui-font) !important;
+  }
+  & :is(.user_content, .message-body) {
+    font-size: var(--ncd-body-size) !important;
+    line-height: 1.6;
+  }
+  /* Authored small spans otherwise defeat the reading-size baseline. Preserve
+     heading levels, inline emphasis, code, controls, editors and media. */
+  & .user_content :is(p, div, span, a, li, ul, ol, strong, b, em, i, u, s,
+    font, blockquote, dt, dd, table, thead, tbody, tr, td, th):where(:not(
+      svg *, [class*="icon-"], [class*="icon-"] *,
+      pre, pre *, code, code *, kbd, kbd *, samp, samp *,
+      button, button *, .Button, .Button *, .btn, .btn *,
+      [contenteditable], [contenteditable] *)) {
+    font-size: inherit !important;
+    line-height: inherit !important;
+  }
+  & pre { font-size: var(--ncd-preview-size) !important; line-height: 1.6 !important; }
+  & :is(code, kbd, samp) { font-size: 1em !important; }
+
+  /* Navigation is chrome, not long-form body copy. Retain compact icon labels. */
+  & #header #menu .menu-item__text { font-size: 13px !important; line-height: 1.4 !important; }
+  & :is(#grades_summary, .rubric_container, .react-rubric, table.summary) {
+    font-size: var(--ncd-preview-size) !important;
+    & :is(th, td) { font-size: inherit !important; }
+  }
+
+  /* The approved dashboard sizing stays explicit and local to its widgets. */
+  & #content:has([data-testid="dashboard-tabs"]) {
+    --ncd-text-size: var(--ncd-body-size);
+    font-size: var(--ncd-body-size) !important;
+    line-height: 1.6;
+
+    & :is([class$="-text"], [class*="-text "]):where(:not(
+      svg, svg *, pre, pre *, code, code *, kbd, kbd *, samp, samp *,
+      [contenteditable], [contenteditable] *, [class*="icon-"], [class*="icon-"] *)) {
+      font-size: var(--ncd-text-size) !important;
+      line-height: 1.5 !important;
+    }
+    & :is(button, .Button, .btn, input:not([type="checkbox"]):not([type="radio"]), select,
+      [role="tab"], [role="option"], [class*="-formFieldLayout__label"],
+      [class*="-checkbox__label"], [class*="-checkboxFacade__label"],
+      [class*="-textInput__facade"]) {
+      --ncd-text-size: var(--ncd-control-size);
+      font-size: var(--ncd-control-size) !important;
+    }
+    & h1 { font-size: 36px !important; line-height: 1.25 !important; }
+    & h2 { font-size: 28px !important; line-height: 1.3 !important; }
+    & [data-testid^="course-grade-card-"] { --ncd-text-size: var(--ncd-meta-size); }
+    & [data-testid^="course-"][data-testid$="-name"] { --ncd-text-size: var(--ncd-body-size); }
+    & [data-testid^="course-"][data-testid$="-grade"] { --ncd-text-size: 28px; }
+    & [data-testid^="listed-course-work-item-"] { --ncd-text-size: var(--ncd-control-size); }
+    & [data-testid^="course-work-item-link-"] { --ncd-text-size: var(--ncd-body-size); }
+    & [data-testid*="-status-pill-"] { --ncd-text-size: var(--ncd-control-size); }
+    & [data-testid^="statistics-card-"] {
+      --ncd-text-size: var(--ncd-control-size);
+      & > :is([class$="-text"], [class*="-text "]) { --ncd-text-size: 32px; }
+    }
+    /* Native announcement excerpts use x-small. Give the whole preview a
+       readable intermediate size; course metadata and action links stay smaller. */
+    & :is([data-testid^="announcement-item-"], [data-testid^="message-item-"]) {
+      --ncd-text-size: var(--ncd-preview-size);
+      & [data-testid^="course-name-"] { --ncd-text-size: var(--ncd-control-size); }
+      & a { --ncd-text-size: var(--ncd-control-size); }
+      & time { font-size: var(--ncd-meta-size) !important; }
+    }
+    & [data-testid^="grade-item-"] { --ncd-text-size: var(--ncd-control-size); }
+    & [data-testid^="assignment-title-"] { --ncd-text-size: var(--ncd-body-size); }
+    & [data-testid^="grade-timestamp-"] { --ncd-text-size: var(--ncd-meta-size); }
+  }
+}
+}

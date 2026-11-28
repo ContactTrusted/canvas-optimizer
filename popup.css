@@ -1,0 +1,61 @@
+:root { color-scheme: dark; font: 13px/1.45 "Geist Sans", "Geist", system-ui, sans-serif; background: #101321; color: #f1eff5; border-radius: 0; overflow: hidden; }
+* { box-sizing: border-box; }
+body { width: 350px; max-height: 590px; overflow-y: auto; margin: 0; padding: 0; }
+header { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 16px 18px; border-radius: 0; background: #101321; color: #f1eff5; }
+h1 { margin: 0; font-size: 16px; font-weight: 600; }
+button { font: inherit; color: inherit; border: 0; cursor: pointer; }
+.close { display: grid; place-content: center; width: 28px; height: 28px; padding: 0; border-radius: 50%; background: transparent; color: inherit; font-size: 23px; line-height: 1; }
+.close:hover, .close:focus-visible { background: color-mix(in srgb, currentColor 10%, transparent); outline: 0; }
+.scene {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 36px 18px 18px;
+  border-radius: 0;
+  background: linear-gradient(160deg, #0e1827, #14263a 58%, #1b3449);
+}
+/* Selecting Miyu reveals the packaged portrait. */
+.asuka-popup header { background: #ffffff; color: #292037; }
+.asuka-popup .scene {
+  background: linear-gradient(rgb(13 16 30 / 20%), rgb(13 16 30 / 42%)),
+    #171326 url("assets/art/miyu-banner.png") center 18% / cover no-repeat;
+}
+.themes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.theme-card { display: block; min-width: 0; padding: 11px; text-align: left; border-radius: var(--ncd-radius); background: rgb(22 27 46 / 5.6%); }
+.theme-card:hover:not(:disabled) { background: rgb(52 58 82 / 8.4%); }
+.theme-card[aria-pressed="true"],
+.theme-card[aria-pressed="true"]:hover:not(:disabled) { background: rgb(0 0 0 / 15%); }
+.theme-card:focus-visible { outline: 0; }
+.theme-card:not([aria-pressed="true"]):focus-visible { background: rgb(150 160 210 / 16.8%); }
+.theme-card:focus-visible .theme-name { text-decoration: underline; text-underline-offset: 4px; }
+.theme-card:disabled { cursor: wait; }
+.theme-card:disabled .theme-name { opacity: 0.55; }
+/* Only the card's surface is translucent. Its preview pixels remain opaque. */
+.asuka-popup .theme-card { background: rgb(16 20 34 / 3.5%); backdrop-filter: blur(4px); }
+.asuka-popup .theme-card:hover:not(:disabled) { background: rgb(105 112 145 / 5.6%); }
+.asuka-popup .theme-card[aria-pressed="true"],
+.asuka-popup .theme-card[aria-pressed="true"]:hover:not(:disabled) { background: rgb(0 0 0 / 15%); }
+.asuka-popup .theme-card:not([aria-pressed="true"]):focus-visible { background: rgb(210 214 240 / 11.2%); }
+.preview { display: block; height: 86px; overflow: hidden; border-radius: 12px; }
+.axiom { background: linear-gradient(215deg, #526fff, #232d60 46%, #101114 88%); }
+.charcoal { background: linear-gradient(32deg, #a1a8b5, #51535d 45%, #212121 90%); }
+.twilight { background: linear-gradient(135deg, #526fff, #27334a 35%, #171b23 62%, #0d1016); }
+.asuka { background: linear-gradient(155deg, #fff8ec, #ffb27d 42%, #f56a8b 92%); }
+.theme-name { display: block; margin: 11px 1px 2px; font-size: 13px; font-weight: 500; }
+.asuka-popup .theme-name { color: #ffffff; text-shadow: 0 1px 4px #000000; }
+#status { margin: 14px 2px 0; padding: 8px; border-radius: 10px; background: #171c2c; color: #f1dbe7; font-size: 11px; }
+
+.pdf-tooltip { position: absolute; right: 18px; top: 36px; z-index: 2; padding: 12px 20px; border-radius: 999px; background: rgb(16 20 34 / 10%); backdrop-filter: blur(4px); opacity: 0; pointer-events: none; white-space: nowrap; font-size: 22px; }
+.pdf-tooltip span { background: linear-gradient(100deg, #ff88be, #ffc07f, #bca4ff, #79def0); background-clip: text; -webkit-background-clip: text; color: transparent; }
+.pdf-toggle { position: absolute; right: 18px; top: 6px; display: grid; place-content: center; width: 24px; height: 24px; padding: 0; border-radius: 6px; background: transparent; color: #ffffff; }
+.pdf-toggle svg { fill: none; stroke: currentColor; stroke-width: 1.5; }
+.pdf-toggle circle { fill: currentColor; stroke: none; }
+.pdf-toggle[aria-pressed="true"] circle { transform: translateX(8px); }
+.pdf-toggle:hover:not(:disabled) { background: rgb(0 0 0 / 5%); }
+.pdf-toggle[aria-pressed="true"] { background: rgb(0 0 0 / 15%); }
+.pdf-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.asuka-popup .pdf-toggle { background: rgb(13 16 30 / 46%); }
+.asuka-popup .pdf-toggle:hover:not(:disabled) { background: rgb(13 16 30 / 60%); }
+.pdf-toggle:disabled { opacity: 0.5; cursor: wait; }
+.pdf-toggle:hover:not(:disabled) + .pdf-tooltip,
+.pdf-toggle:focus-visible + .pdf-tooltip { opacity: 1; }

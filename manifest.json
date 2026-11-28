@@ -1,0 +1,92 @@
+{
+  "manifest_version": 3,
+  "name": "Canvas Optimizer",
+  "version": "1.10.4",
+  "minimum_chrome_version": "122",
+  "description": "Four local appearance themes for hosted Canvas LMS.",
+  "permissions": [
+    "storage"
+  ],
+  "action": {
+    "default_title": "Canvas Optimizer",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "assets/icons/moon-16.png",
+      "32": "assets/icons/moon-32.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.instructure.com/*"
+      ],
+      "css": [
+        "palette.css",
+        "theme.css",
+        "navigation.css",
+        "typography.css",
+        "dashboard.css",
+        "document-preview.css",
+        "course-links.css",
+        "page-refresh.css",
+        "canvas-surfaces.css",
+        "inbox-controls.css",
+        "course-home.css",
+        "discussion-thread.css"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": false
+    },
+    {
+      "matches": [
+        "https://*.instructure.com/*"
+      ],
+      "js": [
+        "navigation.js",
+        "course-links.js",
+        "syllabus-contrast.js",
+        "discussion-editor.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+  },
+  "incognito": "not_allowed",
+  "icons": {
+    "16": "assets/icons/moon-16.png",
+    "32": "assets/icons/moon-32.png",
+    "48": "assets/icons/moon-48.png",
+    "128": "assets/icons/moon-128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "assets/navigation/dashboard.png",
+        "assets/navigation/courses.png",
+        "assets/navigation/calendar.png",
+        "assets/navigation/inbox.png",
+        "assets/navigation/history.png",
+        "assets/navigation/studio.png",
+        "assets/navigation/student-services.png",
+        "assets/navigation/help.png",
+        "assets/navigation/mecha/dashboard.png",
+        "assets/navigation/mecha/courses.png",
+        "assets/navigation/mecha/calendar.png",
+        "assets/navigation/mecha/inbox.png",
+        "assets/navigation/mecha/history.png",
+        "assets/navigation/mecha/student-services.png",
+        "assets/navigation/mecha/help.png",
+        "assets/navigation/mecha/studio.png"
+      ],
+      "matches": [
+        "https://*.instructure.com/*"
+      ]
+    }
+  ]
+}

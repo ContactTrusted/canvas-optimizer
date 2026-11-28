@@ -1,0 +1,37 @@
+/* Canvas-owned outer preview shell. The document remains in its native iframe. */
+@media screen {
+html:root[data-canvas-optimizer-page]:not([data-canvas-optimizer-enabled="off"]) {
+  --ncd-document-brightness: 0.782;
+  --ncd-document-warmth: 0;
+  &[data-canvas-optimizer-theme="charcoal"] {
+    --ncd-document-brightness: 0.9144;
+  }
+  &[data-canvas-optimizer-theme="ayu-axiom"] {
+    --ncd-document-brightness: 0.695;
+    --ncd-document-warmth: 0.17;
+  }
+  & :is(.ef-file-preview-overlay, .ef-file-preview-header, .ef-file-preview-stretch) {
+    background-color: var(--ncd-bg) !important;
+    color: var(--ncd-text) !important;
+  }
+  /* Local Canvas header text only; preserve icon fonts and document rendering. */
+  & .ef-file-preview-header,
+  & .ef-file-preview-header :is(h1, button, a, span) {
+    font-family: var(--ncd-ui-font) !important;
+  }
+}
+/* Explicit opt-in, dark themes only. Transform the already-rendered frame;
+   don't read its contents, inject code into it, or load/convert a document.
+   This also changes embedded images AND the viewer toolbar's colors. */
+html:root[data-canvas-optimizer-page][data-canvas-optimizer-invert-documents="on"]:not([data-canvas-optimizer-enabled="off"]):not([data-canvas-optimizer-theme="asuka"]) {
+  /* Screen blending maps inverted white paper (black) to the actual palette
+     background below it. Isolate the viewer so the backdrop is its own shell. */
+  & .ef-file-preview-stretch:has(iframe.ef-file-preview-frame:is([aria-label$=".pdf" i], [aria-label$=".docx" i])) {
+    isolation: isolate;
+  }
+  & iframe.ef-file-preview-frame:is([aria-label$=".pdf" i], [aria-label$=".docx" i]) {
+    filter: invert(1) hue-rotate(180deg) brightness(var(--ncd-document-brightness)) sepia(var(--ncd-document-warmth)) !important;
+    mix-blend-mode: screen;
+  }
+}
+}

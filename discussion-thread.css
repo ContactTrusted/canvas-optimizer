@@ -1,0 +1,189 @@
+/* Canvas discussion detail and the palettes for its reply controls. */
+@media screen {
+html:root[data-canvas-optimizer-page]:not([data-canvas-optimizer-enabled="off"]) {
+  & #discussion-redesign-layout {
+    /* The toolbar's outer View can sit inside Canvas's sticky wrapper. */
+    & #module_sequence_footer_container > [class*="-view"]:has(
+      :is([data-testid="toggle-filter-menu"], [data-testid="sort-order-dropdown"], [data-testid="search-filter"])
+    ),
+    & [data-testid="sticky-toolbar"] > [class*="-view"] {
+      background-color: var(--ncd-bg) !important;
+      color: var(--ncd-text) !important;
+    }
+
+    & button:is([data-testid="splitscreenButton"], [data-testid="ExpandCollapseThreads-button"],
+      [data-testid="DiscussionEdit-cancel"]) {
+      & > [class*="-baseButton__content"] {
+        background-color: var(--ncd-panel) !important;
+        border-color: var(--ncd-line) !important;
+        color: var(--ncd-text) !important;
+      }
+      &:is(:disabled, [aria-disabled="true"]) > [class*="-baseButton__content"] {
+        color: var(--ncd-muted) !important;
+      }
+      &:not(:disabled, [aria-disabled="true"]):is(:hover, :active) > [class*="-baseButton__content"] {
+        background-color: var(--ncd-hover) !important;
+      }
+    }
+
+    & :is([data-testid="toggle-filter-menu"], [data-testid="sort-order-dropdown"]) [class*="-textInput__facade"] {
+      background-color: var(--ncd-panel) !important;
+      border-color: var(--ncd-line) !important;
+      color: var(--ncd-text) !important;
+
+      & input {
+        background-color: transparent !important;
+        color: inherit !important;
+      }
+      & [class*="-select__icon"] { color: inherit !important; }
+      &:has(input:disabled) { color: var(--ncd-muted) !important; }
+    }
+
+    & [data-testid="discussion-topic-container"] > [class*="-flexItem"] > [class*="-view"] {
+      border-color: var(--ncd-surface-divider) !important;
+    }
+
+    /* Retain the info icon and dismiss control on the post requirement. */
+    & [class*="-alert"]:has(> div > [data-testid="post-required"]) {
+      background-color: var(--ncd-panel) !important;
+      border-color: var(--ncd-link) !important;
+      color: var(--ncd-text) !important;
+
+      & > div:first-child:has(> svg) {
+        background-color: var(--ncd-selected) !important;
+        border-inline-end-color: var(--ncd-link) !important;
+        color: var(--ncd-link) !important;
+      }
+      & [data-testid="post-required"],
+      & button > [class*="-baseButton__content"] { color: var(--ncd-text) !important; }
+    }
+
+    & [class*="-billboard"]:has(> [class*="-billboard__content"] [data-testid="page-not-found-panda"]) {
+      background-color: var(--ncd-panel) !important;
+      & [class*="-billboard__message"] { color: var(--ncd-muted) !important; }
+    }
+
+    /* TinyMCE's parent-document panels. The editable document is inside its iframe. */
+    & [data-testid="DiscussionEdit-container"] .discussions-editor .tox-tinymce {
+      background-color: var(--ncd-panel) !important;
+      border-color: var(--ncd-line) !important;
+
+      & :is(.tox-editor-header, .tox-menubar, .tox-toolbar, .tox-toolbar-overlord,
+        .tox-toolbar__primary, .tox-toolbar__overflow, .tox-statusbar) {
+        background-color: var(--ncd-panel) !important;
+        border-color: var(--ncd-surface-divider) !important;
+        color: var(--ncd-text) !important;
+      }
+      & :is(.tox-toolbar, .tox-toolbar__primary, .tox-toolbar__overflow) {
+        background-image: none !important;
+      }
+      & :is(.tox-toolbar__group, .tox-edit-area) { border-color: var(--ncd-surface-divider) !important; }
+      & .tox-statusbar :is(a, .tox-statusbar__path-item, .tox-statusbar__wordcount) {
+        color: var(--ncd-muted) !important;
+      }
+      & .tox-statusbar__resize-handle svg { fill: var(--ncd-muted) !important; }
+
+      & :is(.tox-tbtn, .tox-mbtn) {
+        background-color: transparent !important;
+        color: var(--ncd-text) !important;
+
+        & svg { fill: currentColor !important; }
+        &:is(:disabled, [aria-disabled="true"], .tox-tbtn--disabled) { color: var(--ncd-muted) !important; }
+        &:not(:disabled, [aria-disabled="true"], .tox-tbtn--disabled):is(:hover, :focus-visible) {
+          background-color: var(--ncd-hover) !important;
+        }
+        &:is([aria-pressed="true"], [aria-expanded="true"], .tox-tbtn--enabled, .tox-mbtn--active) {
+          background-color: var(--ncd-selected) !important;
+        }
+        &:focus-visible {
+          outline: 2px solid var(--ncd-link);
+          outline-offset: -2px;
+        }
+      }
+    }
+
+    /* Canvas renders its own path, word count and options next to TinyMCE. */
+    & [data-testid="DiscussionEdit-container"] .discussions-editor [data-testid="RCEStatusBar"] {
+      background-color: var(--ncd-panel) !important;
+      border-color: var(--ncd-surface-divider) !important;
+      color: var(--ncd-muted) !important;
+      & [role="toolbar"] > div:empty { border-color: var(--ncd-surface-divider) !important; }
+      & [data-testid="whole-status-bar-path"] [class*="-text"] { color: inherit !important; }
+      & button[data-btn-id] > [class*="-baseButton__content"] { color: var(--ncd-text) !important; }
+      & button[data-btn-id]:not(:disabled, [aria-disabled="true"]):is(:hover, :focus-visible)
+        > [class*="-baseButton__content"] { background-color: var(--ncd-hover) !important; }
+    }
+  }
+
+  /* Canvas tags the TinyMCE popup container with the originating editor ID. */
+  & body:has(#discussion-redesign-layout [data-testid="DiscussionEdit-container"] .discussions-editor)
+    .tox-tinymce-aux[id^="tinyaux-message-body-"] .tox-menu {
+    background-color: var(--ncd-panel) !important;
+    border-color: var(--ncd-surface-divider) !important;
+    color: var(--ncd-text) !important;
+
+    & .tox-collection__group { border-color: var(--ncd-surface-divider) !important; }
+    & .tox-collection__group-heading {
+      background-color: var(--ncd-bg) !important;
+      color: var(--ncd-muted) !important;
+    }
+    & .tox-collection__item {
+      color: var(--ncd-text) !important;
+      &.tox-collection__item--enabled { background-color: var(--ncd-selected) !important; }
+      &.tox-collection__item--active { background-color: var(--ncd-hover) !important; }
+      &.tox-collection__item--state-disabled { color: var(--ncd-muted) !important; }
+    }
+    & .tox-collection__item-caret svg { fill: currentColor !important; }
+    & .tox-collection__item-accessory { color: var(--ncd-muted) !important; }
+  }
+
+  /* InstUI portals the listbox. Match an open discussion control and its
+     option IDs so other dropdowns on the page keep their own styling. */
+  & body:has(#discussion-redesign-layout [data-testid="toggle-filter-menu"] [aria-expanded="true"])
+    [data-position-content]:has([role="listbox"] [role="option"]#all, [role="listbox"] [role="option"]#unread),
+  & body:has(#discussion-redesign-layout [data-testid="sort-order-dropdown"] [aria-expanded="true"])
+    [data-position-content]:has([role="listbox"] [role="option"][data-testid^="sort-order-select-option-"]) {
+    background-color: var(--ncd-panel) !important;
+    border-color: var(--ncd-surface-divider) !important;
+    color: var(--ncd-text) !important;
+
+    & :is([class*="-view"]:has(> [data-cid="Options"] > [role="listbox"]), [role="listbox"],
+      [role="group"], [data-cid="Options.Item"]:not(:has(> [role="option"]))) {
+      background-color: var(--ncd-panel) !important;
+      color: var(--ncd-text) !important;
+    }
+    & [class*="-options__label"] { color: var(--ncd-muted) !important; }
+
+    & [data-cid="Options.Item"]:has(> [role="option"]) {
+      background-color: var(--ncd-panel) !important;
+      color: var(--ncd-text) !important;
+
+      & > span { color: inherit !important; }
+      &:has(> [aria-selected="true"]) {
+        background-color: var(--ncd-selected) !important;
+        box-shadow: inset 3px 0 var(--ncd-link);
+      }
+      &:has(> [aria-disabled="true"]) { color: var(--ncd-muted) !important; }
+    }
+  }
+
+  /* InstUI uses virtual focus for keyboard navigation. Follow the active ID
+     on the trigger and leave the selected item's stripe visible. */
+  & :is(
+    body:has(#discussion-redesign-layout #viewSelect[aria-activedescendant="all"])
+      [data-position-content] [role="listbox"] [data-cid="Options.Item"]:has(> #all),
+    body:has(#discussion-redesign-layout #viewSelect[aria-activedescendant="unread"])
+      [data-position-content] [role="listbox"] [data-cid="Options.Item"]:has(> #unread),
+    body:has(#discussion-redesign-layout #viewSelect[aria-activedescendant="deleted"])
+      [data-position-content] [role="listbox"] [data-cid="Options.Item"]:has(> #deleted),
+    body:has(#discussion-redesign-layout [data-testid="sort-order-select"][aria-activedescendant="asc"])
+      [data-position-content] [role="listbox"] [data-cid="Options.Item"]:has(> [data-testid="sort-order-select-option-asc"]),
+    body:has(#discussion-redesign-layout [data-testid="sort-order-select"][aria-activedescendant="desc"])
+      [data-position-content] [role="listbox"] [data-cid="Options.Item"]:has(> [data-testid="sort-order-select-option-desc"])
+  ) {
+    background-color: var(--ncd-hover) !important;
+    outline: 1px solid var(--ncd-link);
+    outline-offset: -1px;
+  }
+}
+}

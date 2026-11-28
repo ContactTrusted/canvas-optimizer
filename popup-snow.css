@@ -1,0 +1,42 @@
+#popup-snow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  container-type: size;
+  color: #d6e8ff;
+  font: 13px/1 "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+}
+
+#popup-snow > span {
+  position: absolute;
+  top: 0;
+  opacity: 0.52;
+  animation: popup-snow-fall 12s linear infinite;
+}
+
+#popup-snow > :nth-child(5n + 1) {
+  font-size: 15px;
+  opacity: 0.65;
+}
+
+#popup-snow > .snow-dot {
+  font-size: 10px;
+  opacity: 0.42;
+}
+
+/* Container units keep the path inside the scene even when its height changes. */
+@keyframes popup-snow-fall {
+  from { transform: translate(0, -1em); }
+  50% { transform: translate(var(--snow-drift), calc(50cqh - 0.5em)); }
+  to { transform: translate(0, 100cqh); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #popup-snow > span { animation-play-state: paused; }
+}
+
+.asuka-popup #popup-snow { display: none; }
+.asuka-popup #popup-snow > span { animation-name: none; }

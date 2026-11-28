@@ -1,0 +1,131 @@
+/* Inbox control surfaces and the InstUI popovers they open. */
+@media screen {
+html:root[data-canvas-optimizer-page]:not([data-canvas-optimizer-enabled="off"]) {
+  & #content [data-testid="tool-bar"],
+  & #compose-message-modal {
+    border-color: var(--ncd-surface-divider) !important;
+  }
+
+  & #content [data-testid="tool-bar"] {
+    --ncd-inbox-control-edge: var(--ncd-surface-divider);
+
+    & [class*="-textInput__facade"]:has(input:not(:disabled)):not(:has(input[aria-invalid="true"])) {
+      background-color: var(--ncd-bg) !important;
+      border-color: var(--ncd-inbox-control-edge) !important;
+    }
+  }
+
+  & #compose-message-modal {
+    & :is([class*="-modalHeader"], [class*="-modalFooter"]),
+    & [class*="-modalBody"] > [class*="-flex"] > :is([class*="-view"], [class*="-flex"]),
+    & [data-testid="past-messages"] [class*="-view"] {
+      border-color: var(--ncd-surface-divider) !important;
+    }
+  }
+
+  /* InstUI draws the button boundary on the inner span. Apply the colors there
+     and retain the native border width, focus ring, and disabled opacity. */
+  & #content [data-testid="tool-bar"] button,
+  & #compose-message-modal :is([class*="-modalHeader"] button,
+    button:is([data-testid="address-button"], [data-testid="delete-course-button"],
+      [data-testid="attachment-upload"], [data-testid="media-upload"], [data-testid="cancel-button"])) {
+    & > [class*="-baseButton__content"] {
+      background-color: var(--ncd-panel) !important;
+      border-color: var(--ncd-inbox-control-edge, var(--ncd-line)) !important;
+      color: var(--ncd-text) !important;
+    }
+    &:is(:disabled, [aria-disabled="true"]) > [class*="-baseButton__content"] {
+      border-color: var(--ncd-surface-divider) !important;
+      color: var(--ncd-muted) !important;
+    }
+    &:not(:disabled, [aria-disabled="true"]):is(:hover, :active) > [class*="-baseButton__content"] {
+      background-color: var(--ncd-hover) !important;
+    }
+    &:not(:disabled, [aria-disabled="true"]):active > [class*="-baseButton__content"] {
+      box-shadow: inset 0 0 0.1875rem 0.0625rem var(--ncd-surface-divider) !important;
+    }
+  }
+
+  /* Select mounts its panel outside the trigger on desktop. Identify it by
+     the open Inbox control and Canvas's course, group, or mailbox option IDs. */
+  & body:has(
+    #content [data-testid="tool-bar"] :is([data-testid="course-select"], [data-testid="mailbox-select"])[aria-expanded="true"],
+    #compose-message-modal [data-testid="course-select-modal"][aria-expanded="true"]
+  ) [data-position-content]:has(
+    [role="listbox"]:empty,
+    [role="listbox"] :is(#all_courses, #submission_comments, [id^="course_"], [id^="group_"])
+  ) {
+    background-color: var(--ncd-panel) !important;
+    border-color: var(--ncd-surface-divider) !important;
+    color: var(--ncd-text) !important;
+
+    & :is([class*="-view"]:has(> [data-cid="Options"] > [role="listbox"]),
+      [role="listbox"], [role="group"], [data-cid="Options.Item"]:not(:has(> [aria-selected]))) {
+      background-color: var(--ncd-panel) !important;
+      color: var(--ncd-text) !important;
+    }
+    & [class*="-options__label"] { color: var(--ncd-muted) !important; }
+    & [class*="-separator"] { background-color: var(--ncd-surface-divider) !important; }
+
+    /* InstUI marks keyboard highlighting in the generated option background.
+       Tint that background so the highlight survives without depending on its hash. */
+    & [data-cid="Options.Item"]:has(> [aria-selected]) {
+      --ncd-inbox-option-tint: color-mix(in srgb, var(--ncd-panel) 88%, transparent);
+      background-image: linear-gradient(var(--ncd-inbox-option-tint), var(--ncd-inbox-option-tint)) !important;
+      color: var(--ncd-text) !important;
+
+      & :is([class*="-text"], [class*="-optionItem__container"]) { color: inherit !important; }
+
+      &:has(> [aria-selected="true"]) {
+        --ncd-inbox-option-tint: color-mix(in srgb, var(--ncd-selected) 88%, transparent);
+        box-shadow: inset 3px 0 var(--ncd-link);
+      }
+      &:not(:has(> [aria-disabled="true"])):is(:hover, :focus-within) {
+        --ncd-inbox-option-tint: color-mix(in srgb, var(--ncd-hover) 88%, transparent);
+      }
+      &:has(> [aria-disabled="true"]) {
+        background-color: var(--ncd-panel) !important;
+        color: var(--ncd-muted) !important;
+      }
+    }
+  }
+
+  /* Address Book and More options use a different popover surface with an
+     arrow. Keep the vertical triangle on either side when placement flips. */
+  & body:has(
+    #content [data-testid="message-list-actions-address-book-input"][aria-expanded="true"],
+    #compose-message-modal [data-testid="compose-modal-header-address-book-input"][aria-expanded="true"]
+  ) [data-position-content]:has(:is([data-testid="address-book-popover"], [data-testid="menu-loading-spinner"])),
+  & body:has(#content [data-testid="tool-bar"] [data-testid="settings"])
+    [data-position-content]:has([role="menu"] :is([data-testid="mark-as-read"], [data-testid="mark-as-unread"])) {
+    & > [class*="-contextView__content"],
+    & :is([data-testid="address-book-popover"], [role="menu"][data-cid="Menu"]) {
+      background-color: var(--ncd-panel) !important;
+      border-color: var(--ncd-surface-divider) !important;
+      color: var(--ncd-text) !important;
+    }
+    & > [class*="-contextView__content"] > [class*="-contextView__arrow"] {
+      border-block-color: var(--ncd-surface-divider) !important;
+      &::after { border-block-color: var(--ncd-panel) !important; }
+    }
+
+    & :is([data-testid="address-book-item"], [data-cid="MenuItem"]) {
+      background-color: var(--ncd-panel) !important;
+      color: var(--ncd-text) !important;
+      & :is([class*="-text"], [class*="-menuItem__label"], svg) { color: inherit !important; }
+      &:not([aria-disabled="true"]):is(:hover, :focus, :focus-within) {
+        background-color: var(--ncd-hover) !important;
+      }
+      &:is([aria-checked="true"], :has(> [data-selected="true"])) {
+        background-color: var(--ncd-selected) !important;
+        box-shadow: inset 3px 0 var(--ncd-link);
+      }
+      &[aria-disabled="true"] { color: var(--ncd-muted) !important; }
+    }
+
+    & [data-testid="address-book-popover"] :is([class*="-heading"], [class*="-text"]) {
+      color: var(--ncd-text) !important;
+    }
+  }
+}
+}

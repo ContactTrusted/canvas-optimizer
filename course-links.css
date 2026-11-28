@@ -1,0 +1,57 @@
+/* Reuse the native course anchor, rather than add click handlers or move React
+   nodes. Canvas CourseGradeCard defines a 146px artwork/color header and keeps
+   its grade/settings overlay controls at z-index:100. */
+@media screen {
+html:root[data-canvas-optimizer-page]:not([data-canvas-optimizer-enabled="off"]) #content:has([data-testid="dashboard-tabs"])
+  [data-testid^="course-grade-card-"]:has(> :first-child > :last-child > :first-child > :nth-child(3):last-child
+    > a[data-testid^="course-"][data-testid$="-link"][aria-label]:not([data-testid$="-gradebook-link"])) {
+  --ncd-course-art-height: 146px;
+  position: relative !important;
+
+  /* Make the card, not an intermediate footer layout box, the link's containing
+     block. The artwork's own positioned controls remain untouched. */
+  & > :first-child,
+  & > :first-child > :last-child,
+  & > :first-child > :last-child > :first-child,
+  & > :first-child > :last-child > :first-child > :last-child {
+    position: static !important;
+  }
+
+  & > :first-child > :last-child > :first-child
+    > :last-child:has(> a[data-testid^="course-"][data-testid$="-link"]:not([data-testid$="-gradebook-link"])) {
+    display: contents !important;
+  }
+  /* Only the non-interactive separator between the two native links is removed.
+     This is the user-requested footer cleanup, not hiding course/grade data. */
+  & > :first-child > :last-child > :first-child
+    > :nth-child(2):not(:has(a, button, input, select, textarea)) {
+    display: none !important;
+  }
+
+  & > :first-child > :last-child > :first-child > :last-child
+    > a[data-testid^="course-"][data-testid$="-link"]:not([data-testid$="-gradebook-link"]) {
+    position: absolute !important;
+    inset: 0 0 auto 0 !important;
+    width: 100% !important;
+    height: var(--ncd-course-art-height) !important;
+    z-index: 1;
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border-radius: var(--ncd-radius) var(--ncd-radius) 0 0 !important;
+    background-color: transparent !important;
+    cursor: pointer;
+    /* Native aria-label still describes the destination; don't draw the old
+       footer words over the image. The anchor remains keyboard-accessible. */
+    &, & :is([class$="-text"], [class*="-text "]) {
+      font-size: 0 !important;
+      line-height: 0 !important;
+    }
+    &:hover { background-color: rgb(0 0 0 / 5%) !important; }
+    &:focus-visible {
+      outline: 3px solid var(--ncd-link) !important;
+      outline-offset: -3px !important;
+    }
+  }
+}
+}

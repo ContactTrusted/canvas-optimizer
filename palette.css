@@ -1,0 +1,96 @@
+/* Shared local palettes for Canvas and the extension popup. */
+:root {
+  --ncd-ui-font: "Geist", "Geist Sans", system-ui, sans-serif;
+  --ncd-code-font: "JetBrains Mono", ui-monospace, monospace;
+  --ncd-radius: 20px;
+  --ncd-bg: #101114;
+  --ncd-panel: #18181a;
+  --ncd-nav: #101114;
+  --ncd-text: #c8c9d1;
+  --ncd-muted: #a3a6b4;
+  --ncd-link: #91a2ff;
+  --ncd-link-hover: #b7c1ff;
+  --ncd-line: #747987;
+  --ncd-divider: #22242d;
+  --ncd-hover: #22242d;
+  --ncd-selected: #252d4f;
+  --ncd-accent: #526fff;
+  --ncd-on-accent: #08090c;
+  --ncd-active-text: #fcfcfc;
+  --ncd-sort-text: #fcfcfc;
+  --ncd-success: #0b9981;
+  --ncd-success-text: #37bea5;
+  --ncd-danger: #f23546;
+  --ncd-danger-text: #ff6b7a;
+  --ncd-backdrop: rgba(16, 17, 20, 0.75);
+}
+
+:root[data-canvas-optimizer-theme="charcoal"] {
+  --ncd-bg: #212121;
+  --ncd-panel: #2f2f2f;
+  --ncd-nav: #171717;
+  --ncd-text: #ececec;
+  --ncd-muted: #b4b4b4;
+  --ncd-link: #a8c7fa;
+  --ncd-link-hover: #c4daff;
+  --ncd-line: #858585;
+  --ncd-divider: #858585;
+  --ncd-hover: #383838;
+  --ncd-selected: #364152;
+  --ncd-accent: #a8c7fa;
+  --ncd-on-accent: #171717;
+  --ncd-active-text: #ffffff;
+  --ncd-sort-text: #ffffff;
+  --ncd-success-text: #48ceb4;
+  --ncd-danger-text: #ff8995;
+  --ncd-backdrop: rgba(33, 33, 33, 0.75);
+}
+
+/* Ayu's blue-black surfaces and warm text, with Axiom's interaction colors. */
+:root[data-canvas-optimizer-theme="ayu-axiom"] {
+  --ncd-bg: #0d1016;
+  --ncd-panel: #171b23;
+  --ncd-nav: #0a0d12;
+  --ncd-text: #bfbdb6;
+  --ncd-muted: #aaa9a3;
+  --ncd-link: #91a2ff;
+  --ncd-link-hover: #b7c1ff;
+  --ncd-line: #747987;
+  --ncd-divider: #2d3440;
+  --ncd-hover: #242b35;
+  --ncd-selected: #27334a;
+  --ncd-accent: #526fff;
+  --ncd-on-accent: #08090c;
+  --ncd-active-text: #fafaf9;
+  --ncd-sort-text: #ffffff;
+  --ncd-success: #0b9981;
+  --ncd-success-text: #37bea5;
+  --ncd-danger: #f23546;
+  --ncd-danger-text: #ff6b7a;
+  --ncd-backdrop: rgba(13, 16, 22, 0.75);
+}
+
+/* Miyu: warm light surfaces, coral actions, and rose links. Keep the saved asuka ID. */
+:root[data-canvas-optimizer-theme="asuka"] {
+  --ncd-color-scheme: light;
+  --ncd-bg: #fff6ee;
+  --ncd-panel: #fffafd;
+  --ncd-nav: #fff0f1;
+  --ncd-text: #35232c;
+  --ncd-muted: #6f515c;
+  --ncd-link: #993758;
+  --ncd-link-hover: #7b2948;
+  --ncd-line: #926778;
+  --ncd-divider: #dbc5c7;
+  --ncd-hover: #ffe4d9;
+  --ncd-selected: #ffd3d6;
+  --ncd-accent: #f78b66;
+  --ncd-on-accent: #1e1018;
+  --ncd-active-text: #35232c;
+  --ncd-sort-text: #35232c;
+  --ncd-success: #60ad82;
+  --ncd-success-text: #21644c;
+  --ncd-danger: #e75977;
+  --ncd-danger-text: #a9213d;
+  --ncd-backdrop: rgba(53, 35, 44, 0.25);
+}

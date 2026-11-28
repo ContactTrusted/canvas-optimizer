@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CANVAS OPTIMIZER</title>
+    <link rel="stylesheet" href="palette.css">
+    <link rel="stylesheet" href="popup.css">
+    <link rel="stylesheet" href="popup-snow.css">
+    <script src="popup.js" defer></script>
+    <script src="popup-snow.js" defer></script>
+  </head>
+  <body>
+    <header id="popup-header">
+      <h1>CANVAS OPTIMIZER</h1>
+      <button id="close" class="close" type="button" aria-label="Close">×</button>
+    </header>
+    <main class="scene">
+      <div id="popup-snow" aria-hidden="true"></div>
+      <button id="invert-documents" class="pdf-toggle" type="button" aria-label="Invert document previews" aria-describedby="pdf-tooltip" aria-pressed="false" disabled>
+        <svg viewBox="0 0 24 16" width="24" height="16" aria-hidden="true"><rect x="1" y="1" width="22" height="14" rx="7"></rect><circle cx="8" cy="8" r="4"></circle></svg>
+      </button>
+      <span id="pdf-tooltip" class="pdf-tooltip" role="tooltip"><span>PDF Invert</span></span>
+      <div class="themes" role="group" aria-label="Canvas theme">
+        <button class="theme-card" type="button" data-theme="terminal" aria-pressed="false" disabled>
+          <span class="preview axiom" aria-hidden="true"></span><span class="theme-name">Axiom</span>
+        </button>
+        <button class="theme-card" type="button" data-theme="charcoal" aria-pressed="false" disabled>
+          <span class="preview charcoal" aria-hidden="true"></span><span class="theme-name">Charcoal</span>
+        </button>
+        <button class="theme-card" type="button" data-theme="ayu-axiom" aria-pressed="false" disabled>
+          <span class="preview twilight" aria-hidden="true"></span><span class="theme-name">Twilight</span>
+        </button>
+        <button class="theme-card" type="button" data-theme="asuka" aria-pressed="false" disabled>
+          <span class="preview asuka" aria-hidden="true"></span><span class="theme-name">Miyu</span>
+        </button>
+      </div>
+      <p id="status" role="status" hidden></p>
+    </main>
+  </body>
+</html>

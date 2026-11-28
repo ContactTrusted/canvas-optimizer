@@ -1,0 +1,111 @@
+/* Shared popup-card radius and compact native-dashboard presentation.
+   No item hiding, fixed-height clipping, data loading or interaction changes. */
+@media screen {
+html:root[data-canvas-optimizer-page]:not([data-canvas-optimizer-enabled="off"]) {
+  & #content:has([data-testid="dashboard-tabs"]) {
+    /* ToggleFacade paints its label separately from ordinary Checkbox labels. */
+    & [class*="-toggleFacade__label"] {
+      color: var(--ncd-text) !important;
+      font-family: var(--ncd-ui-font) !important;
+      font-size: var(--ncd-control-size) !important;
+    }
+    /* Tabs.Panel padding and the dashboard content's medium top padding stack.
+       Remove that spacer rather than translating widgets over the header. */
+    & [role="tabpanel"]:has([data-testid="dashboard-tab-content"]) {
+      padding-top: 0 !important;
+    }
+    & [data-testid="dashboard-tab-content"] { padding-top: 8px !important; }
+    & :is([data-testid="widget-column-1"], [data-testid="widget-column-2"])
+      > [data-testid^="widget-container-"]:first-child > [class*="-view"] {
+      margin-top: 0 !important;
+    }
+    /* Covers every configured widget, including ones added later, and both
+       Dashboard/Courses tabs. Transparent layout wrappers need no clipping. */
+    & :is([data-testid^="widget-container-"],
+      [data-testid^="widget-container-"] > *,
+      [data-testid^="widget-container-"] [class*="-view"],
+      [data-testid^="statistics-card-"], [data-testid^="course-grade-card-"],
+      .ic-DashboardCard, [data-testid*="-status-pill-"], [class*="-pill"],
+      button, .Button, .btn, [role="tab"], select, textarea,
+      input:not([type="checkbox"]):not([type="radio"]),
+      [class*="-textInput__facade"], [class*="-select__control"]) {
+      border-radius: var(--ncd-radius) !important;
+    }
+    & :is([data-testid^="widget-container-"], [data-testid^="widget-container-"] > [class*="-view"],
+      [data-testid^="statistics-card-"], [data-testid^="course-grade-card-"]) {
+      border: 0 !important;
+    }
+    & :is([data-testid^="widget-container-"] :is(h2, h3, h4),
+      [data-testid="course-work-item-link-"], [data-testid^="assignment-title-"],
+      [data-testid^="course-grade-card-"] [data-testid$="-name"]) {
+      font-weight: 600 !important;
+    }
+    /* Artwork meets the card's top corners, without rounding the seam below it. */
+    & [data-testid^="course-grade-card-"] > :first-child > :first-child > :first-child,
+    & [data-testid^="course-grade-card-"] > :first-child > :first-child > :first-child > div[style*="opacity"] {
+      border-radius: var(--ncd-radius) var(--ncd-radius) 0 0 !important;
+    }
+
+    /* Keep all six native records and their titles/course/points/date details.
+       Compact only coursework widgets; don't shrink course-reading typography. */
+    & [data-testid^="widget-container-"]:has(
+      [data-testid^="listed-course-work-item-"], [data-testid^="statistics-card-"]) {
+      & > [class*="-view"] { padding: 16px !important; }
+      & [data-testid^="listed-course-work-item-"] {
+        --ncd-text-size: 16px;
+        & > [class*="-view"] { margin: 4px 0 !important; }
+        & :is([class$="-text"], [class*="-text "]) { line-height: 1.3 !important; }
+        & [data-testid^="course-work-item-link-"] { --ncd-text-size: 20px; }
+        & [data-testid*="-status-pill-"] { --ncd-text-size: 16px; padding: 6px !important; }
+        & [class*="-view"]:has(> span > svg) {
+          padding: 8px !important;
+          & > span > svg { width: 28px; height: 28px; }
+        }
+      }
+      & [data-testid^="statistics-card-"] {
+        --ncd-text-size: 16px;
+        padding: 8px !important;
+        & > :is([class$="-text"], [class*="-text "]) {
+          --ncd-text-size: 28px;
+          line-height: 1.2 !important;
+        }
+        & > div { margin: 2px 0 0 !important; }
+      }
+    }
+    & [data-testid^="widget-container-"]:has([data-testid^="announcement-item-"]) {
+      & > [class*="-view"] { padding: 16px !important; }
+      & [data-testid^="announcement-item-"] {
+        --ncd-text-size: 18px;
+        padding: 6px 0 !important;
+        & :is([class$="-text"], [class*="-text "]) { line-height: 1.4 !important; }
+        & [data-testid^="course-name-"], & a { --ncd-text-size: 16px; }
+      }
+    }
+    & [data-testid^="widget-container-"]:has([data-testid^="grade-item-"]) {
+      & > [class*="-view"] { padding: 16px !important; }
+      & [data-testid^="grade-item-"] {
+        --ncd-text-size: 16px;
+        & [data-testid^="assignment-title-"] { --ncd-text-size: 20px; }
+        & [data-testid^="grade-timestamp-"] { --ncd-text-size: 14px; }
+        /* The first Flex item is the summary row; expanded feedback is separate. */
+        & > :first-child > :first-child {
+          & :is([class$="-text"], [class*="-text "]) { line-height: 1.3 !important; }
+          & [class*="-view"]:has(> svg) {
+            padding: 6px !important;
+            & > svg { width: 24px; height: 24px; }
+          }
+          @media (min-width: 640px) { padding: 6px 0 !important; }
+        }
+        & > :first-child > :not(:first-child) {
+          --ncd-text-size: var(--ncd-preview-size);
+        }
+      }
+    }
+  }
+  /* Native select options may be portaled outside the dashboard root. */
+  & body:has(#content [data-testid="dashboard-tabs"]) [role="listbox"] {
+    border-radius: var(--ncd-radius) !important;
+    & [role="option"] { border-radius: var(--ncd-radius) !important; }
+  }
+}
+}

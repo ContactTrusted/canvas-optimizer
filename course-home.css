@@ -1,0 +1,48 @@
+/* Recent announcements and native sidebar widgets on Canvas course Home. */
+@media screen {
+html:root[data-canvas-optimizer-page]:not([data-canvas-optimizer-enabled="off"]) {
+  /* Canvas draws the row rules with two box shadows on .ic-item-row. */
+  & #announcements_on_home_page .ic-item-row.ic-announcement-row {
+    box-shadow: 0 -1px var(--ncd-surface-divider), inset 0 -1px var(--ncd-surface-divider);
+
+    &:is(:hover, :focus-within) { background-color: var(--ncd-hover) !important; }
+  }
+
+  /* The sidebar is a sibling of the main content in Canvas's layout. */
+  & body:has(#course_home_content) #right-side {
+    & :is(#view_course_stream_btn, #view_course_notifications_btn,
+      a.btn.button-sidebar-wide:has(> .icon-calendar-day)) {
+      border-color: var(--ncd-surface-divider) !important;
+    }
+
+    & :is(.todo-list-header, .events_list > .h2, #sidebar_content h2,
+      #sidebar_content .mini-cal-header, #sidebar_content .mini_calendar,
+      #sidebar_content table.summary :is(th, td, caption)) {
+      border-color: var(--ncd-surface-divider) !important;
+    }
+
+    & #sidebar_content table.summary tbody :is(th, td) {
+      background-color: var(--ncd-panel) !important;
+    }
+
+    & #sidebar_content .mini_calendar {
+      & .day { color: var(--ncd-text) !important; }
+      & .day.other_month:not(.today) { color: var(--ncd-muted) !important; }
+      & .day.has_event:not(.today, .drop_target) { background-color: var(--ncd-selected) !important; }
+    }
+
+    /* The legacy lists add a white gradient to the inline end of each excerpt. */
+    & :is(.events_list .event-details, .to-do-list .todo-details) {
+      background-color: transparent !important;
+
+      &::after { background-image: none !important; }
+      & :is(p, em) { color: var(--ncd-muted) !important; }
+    }
+  }
+
+  & #course_home_content :is(#course_syllabus.user_content, #wiki_page_show .show-content.user_content)
+    hr:not([class], [color], [style*="border" i], [style*="background" i], [style*="color" i], [contenteditable] *) {
+    border-color: var(--ncd-surface-divider);
+  }
+}
+}

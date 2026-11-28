@@ -1,0 +1,186 @@
+/* Component refinements for Modules, Assignments and Inbox. */
+@media screen {
+html:root[data-canvas-optimizer-page]:not([data-canvas-optimizer-enabled="off"]) {
+  /* InstUI paints the outline, icon gutter and focus indicator on its façade.
+     Make the input transparent so the field and its icon share one surface. */
+  & [class*="-textInput__facade"]:has(input:not(:disabled)) {
+    background-color: var(--ncd-bg) !important;
+    color: var(--ncd-text) !important;
+    &:not(:has(input[aria-invalid="true"])) { border-color: var(--ncd-line) !important; }
+    & input:not(:disabled) { background-color: transparent !important; }
+  }
+
+  & #content {
+    /* Legacy Modules and the Assignments index share Canvas's item-group layout. */
+    & :is(#context_modules_sortable_container, #ag-list) {
+      background-color: var(--ncd-bg) !important;
+
+      & .assignment_group {
+        background-color: var(--ncd-panel) !important;
+        border: 0 !important;
+        border-radius: var(--ncd-radius) !important;
+      }
+
+      & :is(.context_module, .assignment_group) > .ig-header {
+        background-color: var(--ncd-panel) !important;
+        border: 0 !important;
+        align-items: center;
+        border-radius: var(--ncd-radius) var(--ncd-radius) 0 0;
+      }
+
+      & .ig-row {
+        border-inline-color: transparent !important;
+        border-block-color: var(--ncd-surface-divider) !important;
+      }
+      & .ig-row:is(:hover, :focus, :focus-within) {
+        background-color: var(--ncd-hover) !important;
+      }
+      & .ig-list > :last-child:is(.ig-row),
+      & .ig-list > :last-child > .ig-row {
+        border-radius: 0 0 var(--ncd-radius) var(--ncd-radius);
+      }
+
+      & :is(.ig-header-title, .ig-header-title .name, .ig-header-title .accessible-toggler,
+        .module-item-title .title, .ig-info > a.ig-title) {
+        font-weight: var(--ncd-title-weight) !important;
+        letter-spacing: normal !important;
+        text-transform: none !important;
+      }
+    }
+
+    /* Keep Canvas's native outer spacing. Only paint the actual header and rows. */
+    & #context_modules_sortable_container {
+      & .context_module { background-color: transparent !important; }
+      & .context_module.collapsed_module > .ig-header {
+        border-radius: var(--ncd-radius);
+      }
+      & .module-item-title .title { font-size: var(--ncd-body-size) !important; }
+      & .context_module_item { border-block-end-color: var(--ncd-surface-divider); }
+    }
+
+    & #search_input_container {
+      & [class*="-textInput__layout"] { flex-wrap: nowrap; }
+      & [class*="-textInput__inputLayout"] {
+        flex-basis: 0;
+        min-inline-size: 0;
+      }
+    }
+
+    & #ag-list {
+      & .ig-info > a.ig-title { font-size: 1.0625rem; }
+      & .ig-details {
+        align-items: baseline;
+        font-size: 0.875rem;
+        line-height: 1.4;
+      }
+      & .ig-details__item > :is(strong, span, time),
+      & .ig-details__item :is(strong, time, [class$="-text"], [class*="-text "]) {
+        font-size: inherit !important;
+        line-height: inherit !important;
+      }
+    }
+
+    /* The rewritten student Modules uses InstUI cards instead of item groups. */
+    & [data-testid="modules-rewrite-student-container"] {
+      & .context_module {
+        background-color: var(--ncd-panel) !important;
+        border-radius: var(--ncd-radius) !important;
+        box-shadow: none !important;
+      }
+      & .context_module.collapsed [data-testid="module-header-expand-toggle"][aria-expanded="false"]
+        > [class$="-flex"] {
+        align-items: center;
+        padding-block: 8px;
+      }
+
+      & .context_module_item {
+        background-color: var(--ncd-bg) !important;
+        border-radius: calc(var(--ncd-radius) - 6px) !important;
+      }
+      & .context_module_item:is(:hover, :focus-within):has([data-testid="module-item-title"]) {
+        background-color: var(--ncd-hover) !important;
+      }
+
+      & [data-testid="module-item-title"] { font-size: var(--ncd-body-size) !important; }
+      & [data-testid="module-item-supplemental-info"] :is([class$="-text"], [class*="-text "]) {
+        font-size: var(--ncd-body-size) !important;
+        line-height: 1.5 !important;
+      }
+      & :is([data-testid="module-header-expand-toggle"] h2 > span,
+        [data-testid="module-item-title"], [data-testid="module-item-title-locked"],
+        [data-testid="subheader-title-text"]) {
+        font-weight: var(--ncd-title-weight) !important;
+        letter-spacing: normal !important;
+        text-transform: none !important;
+      }
+    }
+
+    /* Assignment titles and the classic metadata strip only. */
+    & :is(#assignment_head, #assignment_show .assignment-title h1,
+      [data-testid="assignment-student-header"] h1,
+      [data-testid="assignments-2-student-view"] [data-testid="title"]) {
+      font-weight: var(--ncd-title-weight) !important;
+      letter-spacing: normal !important;
+    }
+
+    & #assignment_show > .student-assignment-overview {
+      background-color: var(--ncd-panel) !important;
+      border: 0 !important;
+      border-radius: var(--ncd-radius) !important;
+      padding: 10px 14px;
+      font-size: var(--ncd-control-size);
+
+      & > li > .title {
+        font-weight: var(--ncd-title-weight) !important;
+        letter-spacing: normal !important;
+        text-transform: none !important;
+      }
+    }
+
+    /* Keep row dividers, the checked-row fill and the native unread badge. */
+    & #inbox-conversation-holder {
+      & :is([data-testid="list-items-desktop"], [data-testid="list-items-tablet"],
+        [data-testid="list-items-mobile"]) > [class*="-view"] {
+        border: 0 !important;
+      }
+
+      & [data-testid="conversation"] {
+        border-block-end-color: var(--ncd-surface-divider) !important;
+        &:hover:not(:has(input[type="checkbox"]:checked)) {
+          background-color: var(--ncd-hover) !important;
+        }
+
+        /* Allow each text column to shrink beside the checkbox, badge and star.
+           Keep Canvas's accessible text and actions in place. */
+        & :has(> :is(h2, h3, [data-testid="last-message-content"])) { min-inline-size: 0; }
+        & :is(h2, h3) { line-height: 1.35; }
+        & :is(h2 > span, h3 > span, [data-testid="last-message-content"]) {
+          display: block;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+          line-height: 1.35 !important;
+          letter-spacing: normal !important;
+        }
+        & h2 > span {
+          font-size: 1rem !important;
+          font-weight: 650 !important;
+        }
+        & h3 > span {
+          font-size: 0.9375rem !important;
+          font-weight: 400 !important;
+        }
+        & [data-testid="last-message-content"] {
+          font-size: 0.875rem !important;
+          font-weight: 400 !important;
+        }
+      }
+    }
+
+    & :is([data-testid="message-detail-header-desktop"], [data-testid="message-detail-header-mobile"]) {
+      font-weight: var(--ncd-title-weight) !important;
+      letter-spacing: normal !important;
+    }
+  }
+}
+}

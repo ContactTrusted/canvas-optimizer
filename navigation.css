@@ -1,0 +1,135 @@
+/* Local 64x64 sidebar sprites. Only decorative graphics are replaced.
+   Existing labels, badges, link targets and interaction handlers stay in Canvas. */
+@media screen {
+:root[data-canvas-optimizer-page] {
+  --ncd-dashboard-art: url("chrome-extension://__MSG_@@extension_id__/assets/navigation/mecha/dashboard.png");
+  --ncd-courses-art: url("chrome-extension://__MSG_@@extension_id__/assets/navigation/mecha/courses.png");
+  --ncd-calendar-art: url("chrome-extension://__MSG_@@extension_id__/assets/navigation/mecha/calendar.png");
+  --ncd-inbox-art: url("chrome-extension://__MSG_@@extension_id__/assets/navigation/mecha/inbox.png");
+  --ncd-history-art: url("chrome-extension://__MSG_@@extension_id__/assets/navigation/mecha/history.png");
+  --ncd-student-services-art: url("chrome-extension://__MSG_@@extension_id__/assets/navigation/mecha/student-services.png");
+  --ncd-help-art: url("chrome-extension://__MSG_@@extension_id__/assets/navigation/mecha/help.png");
+  --ncd-studio-art: url("chrome-extension://__MSG_@@extension_id__/assets/navigation/mecha/studio.png");
+  --ncd-sidebar-rendering: auto;
+}
+:root[data-canvas-optimizer-page][data-canvas-optimizer-theme="asuka"] {
+  --ncd-dashboard-art: url("chrome-extension://__MSG_@@extension_id__/assets/navigation/dashboard.png");
+  --ncd-courses-art: url("chrome-extension://__MSG_@@extension_id__/assets/navigation/courses.png");
+  --ncd-calendar-art: url("chrome-extension://__MSG_@@extension_id__/assets/navigation/calendar.png");
+  --ncd-inbox-art: url("chrome-extension://__MSG_@@extension_id__/assets/navigation/inbox.png");
+  --ncd-history-art: url("chrome-extension://__MSG_@@extension_id__/assets/navigation/history.png");
+  --ncd-student-services-art: url("chrome-extension://__MSG_@@extension_id__/assets/navigation/student-services.png");
+  --ncd-help-art: url("chrome-extension://__MSG_@@extension_id__/assets/navigation/help.png");
+  --ncd-studio-art: url("chrome-extension://__MSG_@@extension_id__/assets/navigation/studio.png");
+  --ncd-sidebar-rendering: pixelated;
+}
+
+html:root[data-canvas-optimizer-page]:not([data-canvas-optimizer-enabled="off"]) #header #menu {
+  /* Keep the live profile image and Canvas's default-avatar fallback. */
+  & #global_nav_profile_link .ic-avatar {
+    border-radius: 10px !important;
+    border-color: transparent !important;
+    background-color: color-mix(in srgb, var(--ncd-panel) 80%, #a892d4) !important;
+    box-shadow: 0 2px 6px rgb(0 0 0 / 18%);
+    /* This fixed-size overflow-hidden box must not inherit the large reading
+       line box around an inline image. Keep the full original photo visible. */
+    line-height: 0 !important;
+    font-size: 0 !important;
+    & > img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      vertical-align: top;
+    }
+  }
+  & #global_nav_dashboard_link { --ncd-sidebar-icon: var(--ncd-dashboard-art); }
+  & #global_nav_courses_link { --ncd-sidebar-icon: var(--ncd-courses-art); }
+  & #global_nav_calendar_link { --ncd-sidebar-icon: var(--ncd-calendar-art); }
+  & #global_nav_conversations_link { --ncd-sidebar-icon: var(--ncd-inbox-art); }
+  & #global_nav_history_link { --ncd-sidebar-icon: var(--ncd-history-art); }
+  & #global_nav_help_link { --ncd-sidebar-icon: var(--ncd-help-art); }
+
+  & :is(#global_nav_dashboard_link, #global_nav_courses_link,
+    #global_nav_calendar_link, #global_nav_conversations_link, #global_nav_history_link,
+    #global_nav_help_link) > .menu-item-icon-container {
+    &::before {
+      content: "";
+      position: absolute;
+      width: 32px;
+      height: 32px;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      background: var(--ncd-sidebar-icon) center / contain no-repeat;
+      image-rendering: var(--ncd-sidebar-rendering);
+      pointer-events: none;
+    }
+    & > svg, & > span[aria-hidden] > svg {
+      opacity: 0 !important;
+    }
+  }
+
+  /* External tools use label-derived data IDs rather than the standard link IDs. */
+  & .globalNavExternalTool[data-tool-id^="studio-" i] > a {
+    --ncd-sidebar-icon: var(--ncd-studio-art);
+  }
+  & .globalNavExternalTool[data-tool-id^="student-services-" i] > a {
+    --ncd-sidebar-icon: var(--ncd-student-services-art);
+  }
+  & :is(.globalNavExternalTool[data-tool-id^="studio-" i],
+    .globalNavExternalTool[data-tool-id^="student-services-" i]) > a:has(> svg.menu-item__icon, > img.lti_tool_icon_large) {
+    &::before {
+      content: "";
+      display: inline-block;
+      width: 32px;
+      height: 26px;
+      vertical-align: middle;
+      background: var(--ncd-sidebar-icon) center / 32px 32px no-repeat;
+      image-rendering: var(--ncd-sidebar-rendering);
+      pointer-events: none;
+    }
+    & > svg.menu-item__icon, & > img.lti_tool_icon_large {
+      position: absolute !important;
+      opacity: 0 !important;
+      pointer-events: none;
+    }
+  }
+  /* The Student Services link may use a font icon or wrapper. */
+  & [data-canvas-optimizer-student-services-art] {
+    display: inline-block;
+    position: relative;
+    width: 32px;
+    height: 26px;
+    vertical-align: middle;
+    background: var(--ncd-student-services-art) center / 32px 32px no-repeat;
+    image-rendering: var(--ncd-sidebar-rendering);
+    & > :is(svg, img, i) {
+      position: absolute !important;
+      opacity: 0 !important;
+      pointer-events: none;
+    }
+  }
+
+}
+
+/* Dashboard People actions reuse the packaged Inbox artwork. Keep the native
+   button, screen-reader label, dimensions, focus outline and click handler. */
+html:root[data-canvas-optimizer-page]:not([data-canvas-optimizer-enabled="off"]) #content:has([data-testid="dashboard-tabs"])
+  [data-testid^="message-button-"]:has(svg) {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--ncd-panel) var(--ncd-inbox-art) center / 28px 28px no-repeat;
+    image-rendering: var(--ncd-sidebar-rendering);
+    pointer-events: none;
+  }
+  &:not(:disabled):not([aria-disabled="true"]):hover::after {
+    background-color: var(--ncd-hover);
+  }
+}
+}

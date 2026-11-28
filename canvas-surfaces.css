@@ -1,0 +1,234 @@
+/* Canvas chrome around course content. Keep the native lists, grid semantics,
+   status indicators, selection controls and content boundaries. */
+@media screen {
+html:root[data-canvas-optimizer-page]:not([data-canvas-optimizer-enabled="off"]) {
+  /* Shared course navigation, including the Files breadcrumbs. */
+  & .ic-app-nav-toggle-and-crumbs:has(#courseMenuToggle) {
+    border-block-end-color: var(--ncd-surface-divider) !important;
+  }
+
+  & .ic-app-course-menu #section-tabs {
+    & a { border-radius: calc(var(--ncd-radius) / 2); }
+    & a:is(:hover, :focus-visible):not(.active):not([aria-current="page"]) {
+      background-color: var(--ncd-hover) !important;
+    }
+    & a:is(.active, [aria-current="page"]) {
+      background-color: var(--ncd-selected) !important;
+      color: var(--ncd-text) !important;
+      font-weight: var(--ncd-title-weight) !important;
+    }
+  }
+
+  /* Canvas draws discussion boxes with inset shadows on desktop and borders
+     on mobile. Keep the index styling separate from the thread itself. */
+  & .discussions-v2__wrapper {
+    & :is(.pinned-discussions-v2__wrapper, .unpinned-discussions-v2__wrapper,
+      .closed-for-comments-discussions-v2__wrapper) {
+      background-color: var(--ncd-panel) !important;
+      border: 0 !important;
+      border-radius: var(--ncd-radius);
+    }
+
+    & .ic-discussion-row {
+      background-color: var(--ncd-bg) !important;
+      border-color: var(--ncd-surface-divider) !important;
+      border-radius: calc(var(--ncd-radius) / 2);
+      box-shadow: inset 0 -1px var(--ncd-surface-divider);
+
+      &:is(:hover, :focus-within) { background-color: var(--ncd-hover) !important; }
+    }
+
+    & .ic-discussion-row.mobile { box-shadow: none; }
+
+    & :is([data-testid^="discussion-link-"], [data-testid^="discussion-title-"]),
+    & .discussions-container__wrapper [data-cid="ToggleDetails"] > button[aria-expanded]
+      :is([class$="-text"], [class*="-text "]):not(.recent-activity-text-container *) {
+      font-weight: var(--ncd-title-weight) !important;
+      letter-spacing: normal !important;
+    }
+
+    & .recent-activity-text-container > span {
+      color: var(--ncd-muted) !important;
+    }
+
+    & :is(.discussions-v2__container-image, .discussions-v2__placeholder) {
+      background-color: var(--ncd-bg) !important;
+      border-color: var(--ncd-line) !important;
+      border-radius: calc(var(--ncd-radius) / 2);
+    }
+  }
+
+  &:not([data-canvas-optimizer-theme="asuka"]) .discussions-v2__wrapper .ic-unread-badge {
+    & .ic-unread-badge__unread-count { color: #fff !important; }
+    & .ic-unread-badge__total-count {
+      background-color: var(--ncd-selected) !important;
+      color: var(--ncd-text) !important;
+    }
+  }
+
+  & .announcements-v2__wrapper .ic-announcement-row {
+    background-color: var(--ncd-panel) !important;
+    border-radius: calc(var(--ncd-radius) / 2);
+    box-shadow: inset 0 -1px var(--ncd-surface-divider);
+
+    &:is(:hover, :focus-within) { background-color: var(--ncd-hover) !important; }
+    &:has(input[type="checkbox"]:checked) { background-color: var(--ncd-selected) !important; }
+    & .ic-item-row__content-link { font-weight: var(--ncd-title-weight) !important; }
+    & .ic-announcement-row__content { font-size: var(--ncd-preview-size) !important; }
+  }
+
+  /* Wiki index and legacy People use Canvas's ic-Table. Paint the whole row
+     on hover, including cells used as row headers. */
+  & :is(table.wiki-page-table, table.roster.ic-Table) {
+    & > :is(thead, tbody) > tr > :is(th, td) { border-block-end-color: var(--ncd-surface-divider) !important; }
+    & > tbody > tr:is(:hover, :focus-within) > :is(th, td) {
+      background-color: var(--ncd-hover) !important;
+    }
+  }
+
+  & :is(.wiki-page-table .wiki-page-title > .wiki-page-link,
+    #wiki_page_show :is(.page-heading > .course-title, .show-content > .page-title),
+    [data-testid="course-people-header"], #print-grades-container .ic-Action-header__Heading) {
+    font-weight: var(--ncd-title-weight) !important;
+    letter-spacing: normal !important;
+  }
+
+  & .header-bar-outer-container:has(~ .index-content-container .wiki-page-table) {
+    & .header-bar-left > h1.title {
+      font-weight: var(--ncd-title-weight) !important;
+      letter-spacing: normal !important;
+    }
+    & .header-bar.sticky { box-shadow: 0 1px var(--ncd-surface-divider) !important; }
+  }
+
+  /* People and Files v2 use InstUI Table, including role-based stacked rows.
+     Keep the native table row side borders for focus and Files drag targets. */
+  & :is([data-testid="roster-table"], #files-table[data-testid="files-table"]) {
+    background-color: var(--ncd-bg) !important;
+
+    & > :is(thead, [role="rowgroup"]:first-child) > :is(tr, [role="row"]) > :is(th, [aria-colspan]) {
+      background-color: var(--ncd-panel) !important;
+      color: var(--ncd-text) !important;
+    }
+
+    & > :is(tbody, [role="rowgroup"]) > :is([data-testid^="table-row-"], [data-testid="table-row"]) {
+      --ncd-row-fill: var(--ncd-bg);
+      border-block-end-color: var(--ncd-surface-divider) !important;
+
+      &:is(:hover, :focus-within) { --ncd-row-fill: var(--ncd-hover); }
+      &:has(input[type="checkbox"]:checked) { --ncd-row-fill: var(--ncd-selected); }
+      & > :is(th, td, [role="cell"], [role="rowheader"]) {
+        background-color: var(--ncd-row-fill) !important;
+        color: var(--ncd-text) !important;
+      }
+    }
+  }
+
+  /* Legacy Files browse/search: preserve the folder pane separator and the
+     existing checkbox/selected row and folder-tree affordances. */
+  & .ef-main .ef-folder-content { border-inline-end-color: var(--ncd-surface-divider) !important; }
+  & .ef-main .ef-directory .ef-directory-header {
+    background-color: var(--ncd-panel) !important;
+    border-block-end-color: var(--ncd-surface-divider) !important;
+  }
+  & .ef-main .ef-directory .ef-item-row {
+    border-radius: calc(var(--ncd-radius) / 2);
+    &:focus-within:not(.ef-item-selected) { background-color: var(--ncd-hover) !important; }
+    & .ef-name-col__link { font-weight: var(--ncd-title-weight); }
+  }
+
+  /* Student Grades leaves the assignment title in a row-header cell.
+     Keep the separate totals, feedback, and selected-assignment treatment. */
+  & #grades_summary {
+    & > thead > tr > th,
+    & > tbody > tr.student_assignment:not(.final_grade) > :is(th, td) {
+      border-block-end-color: var(--ncd-surface-divider) !important;
+    }
+
+    & > tbody > tr.student_assignment:not(.final_grade, .group_total, .selected-assignment):is(:hover, :focus-within) > :is(th, td) {
+      background-color: var(--ncd-hover) !important;
+    }
+
+    & > tbody > tr.student_assignment > th.title > a { font-weight: var(--ncd-title-weight) !important; }
+  }
+
+  /* Syllabus dates share a rowspan; soften the existing item separators
+     and preserve the related/selected calendar states. */
+  & table#syllabus {
+    & > thead > tr > th { background-color: var(--ncd-panel) !important; }
+    & > tbody > tr.detail_list > td.not_last {
+      border-block-end-color: var(--ncd-surface-divider) !important;
+    }
+    & > tbody > tr.detail_list:not(.selected, .related, .related_event):is(:hover, :focus-within) > :is(td.name, td.dates) {
+      background-color: var(--ncd-hover) !important;
+    }
+  }
+
+  /* FullCalendar's painted month/week cells and mini-calendar gradients.
+     Retain current-day cues, course swatches, and event/selection borders. */
+  & #calendar_header {
+    /* The legacy buttons paint on the button itself; InstUI paints inside it. */
+    & :is(.calendar_navigator .btn, .calendar_view_buttons .btn, #create_new_event_link),
+    & :is(.calendar_navigator, .add_event_button_responsive) button > [class*="-baseButton__content"] {
+      border-color: var(--ncd-surface-divider) !important;
+    }
+    & .calendar_view_buttons .btn:is(.active, [aria-selected="true"]) {
+      background-color: var(--ncd-selected) !important;
+    }
+  }
+
+  & #calendar-app {
+    & :is(.fc-widget-header, .fc-widget-content) {
+      border-color: var(--ncd-surface-divider) !important;
+    }
+    & .fc-widget-header:not(.fc-today) { background-color: var(--ncd-panel) !important; }
+
+    /* Canvas also paints borders on the foreground cells above the day grid. */
+    & .fc-month-view .fc-row > :is(.fc-content-skeleton, .fc-helper-skeleton)
+      > table > :is(thead, tbody) > tr > td {
+      border-color: var(--ncd-surface-divider) !important;
+    }
+    & .fc-month-view .fc-bg .fc-day.fc-today {
+      background-color: var(--ncd-selected) !important;
+    }
+  }
+
+  & #right-side #minical {
+    border-color: var(--ncd-surface-divider) !important;
+    text-shadow: none;
+    border-radius: calc(var(--ncd-radius) / 2);
+
+    & :is(.fc-header, .fc-widget-content) {
+      background-image: none !important;
+      border-color: var(--ncd-surface-divider) !important;
+    }
+    & .fc-header {
+      background-color: var(--ncd-panel) !important;
+      color: var(--ncd-text) !important;
+      text-shadow: none;
+    }
+    & .fc-widget-header { border-color: var(--ncd-surface-divider) !important; }
+    & .fc-toolbar { border-block-end-color: var(--ncd-surface-divider) !important; }
+    & .fc-widget-content td[data-date]:hover:not(.fc-today, .fc-state-highlight) {
+      background-color: var(--ncd-hover) !important;
+    }
+    & .fc-other-month:not(.fc-today, .fc-state-highlight) { color: var(--ncd-muted) !important; }
+    & :is(td[data-date].fc-today, .fc-state-highlight) { background-color: var(--ncd-selected) !important; }
+  }
+
+  & body:has(#calendar-app) #right-side {
+    & .rs-section {
+      border-block-start-color: transparent !important;
+      border-block-end-color: var(--ncd-surface-divider) !important;
+    }
+    & #other-calendars-section-header,
+    & .rs-section > h2:has(> :is(#calendar-toggle-button, #undated-events-button)) {
+      border-block-end-color: var(--ncd-surface-divider) !important;
+    }
+    & :is(#calendar-toggle-button, #other-calendars-toggle-button, #undated-events-button) {
+      font-weight: var(--ncd-title-weight) !important;
+      letter-spacing: normal !important;
+    }
+  }
+}
+}
